@@ -14,7 +14,14 @@ prebuilt_etc {
     name: "fstab.default",
     src: "fstab.default",
     vendor: true,
-    vendor_ramdisk_available: true,
+}
+
+prebuilt_first_stage_ramdisk {
+    name: "fstab.default.first_stage_ramdisk",
+    src: "fstab.default",
+    filename: "fstab.default",
+    vendor_ramdisk: true,
+    install_in_root: true,
 }
 
 prebuilt_etc {
