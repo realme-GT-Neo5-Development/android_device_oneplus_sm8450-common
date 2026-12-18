@@ -10,6 +10,9 @@ on fs
     # Update touchpanel firmware in case we ship newer firmware in /odm
     write /proc/touchpanel/tp_fw_update 0
 
+on fs && property:ro.boot.prjname=22624
+    mount overlay overlay /odm/firmware/fastchg lowerdir=/odm/firmware/override/${ro.boot.prjname}/battery:/odm/firmware/fastchg
+
 on boot
     # Display
     chmod 0000 /sys/kernel/oplus_display/hbm
